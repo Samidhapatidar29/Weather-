@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WeatherNow – Clean weather dashboard displaying current conditions and a 7-day forecast.">
+    <title>WeatherNow – Weather Dashboard</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand" aria-label="WeatherNow Home">
+                <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 2v2"></path>
+                    <path d="M4.93 4.93l1.41 1.41"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="M19.07 4.93l-1.41 1.41"></path>
+                    <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
+                    <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
+                </svg>
+                <div class="brand-text">
+                    <h1 class="brand-title">WeatherNow</h1>
+                    <p class="brand-tagline">Your Daily Weather Companion</p>
+                </div>
+            </a>
+
+            <nav class="header-nav" aria-label="Primary Navigation">
+                <a href="#current-weather" class="nav-link">Current</a>
+                <a href="#weather-highlights" class="nav-link">Details</a>
+                <a href="#weekly-forecast" class="nav-link">7-Day Forecast</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="container dashboard">
+
+        <!-- City Search Section -->
+        <section class="search-section" aria-label="City Search">
+            <form id="search-form" class="search-form" novalidate>
+                <label for="city-input" class="sr-only">Enter city name</label>
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        type="search"
+                        id="city-input"
+                        class="search-input"
+                        name="city"
+                        placeholder="Search city name (e.g. Vadodara, Mumbai, London)"
+                        autocomplete="off"
+                        aria-describedby="search-feedback"
+                    >
+                </div>
+                <button type="submit" id="search-btn" class="search-button">Search</button>
+            </form>
+
+            <p id="search-feedback" class="search-feedback" role="status" aria-live="polite"></p>
+
+            <div class="quick-cities" aria-label="Sample cities">
+                <span class="quick-cities-label">Cities:</span>
+                <div class="quick-city-list">
+                    <button type="button" class="city-chip is-active" data-city="Vadodara">Vadodara</button>
+                    <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
+                    <button type="button" class="city-chip" data-city="Delhi">Delhi</button>
+                    <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
+                    <button type="button" class="city-chip" data-city="London">London</button>
+                    <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+                    <button type="button" class="city-chip" data-city="New York">New York</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Overview Grid: Current Weather + Atmospheric Details -->
+        <div class="overview-grid">
+
+            <!-- Current Weather Card -->
+            <section id="current-weather" class="current-weather-section" aria-labelledby="city-name">
+                <article class="current-weather-card">
+                    <div class="current-header">
+                        <h2 id="city-name" class="city-name">Vadodara, India</h2>
+                        <p id="current-date" class="current-date">Tuesday, December 8, 2026</p>
+                    </div>
+
+                    <div class="current-hero">
+                        <div class="temp-block">
+                            <p id="current-temp" class="current-temp">32°C</p>
+                            <p id="current-condition" class="current-condition">Sunny</p>
+                        </div>
+                        <span id="current-icon" class="current-weather-icon" role="img" aria-label="Sunny">☀️</span>
+                    </div>
+
+                    <dl class="current-metrics" aria-label="Key weather readings">
+                        <div class="metric-item">
+                            <dt class="metric-label">Feels Like</dt>
+                            <dd id="card-feels-like" class="metric-value">34°C</dd>
+                        </div>
+                        <div class="metric-item">
+                            <dt class="metric-label">Wind</dt>
+                            <dd id="card-wind" class="metric-value">12 km/h</dd>
+                        </div>
+                        <div class="metric-item">
+                            <dt class="metric-label">Humidity</dt>
+                            <dd id="card-humidity" class="metric-value">45%</dd>
+                        </div>
+                    </dl>
+                </article>
+            </section>
+
+            <!-- Additional Weather Information -->
+            <section id="weather-highlights" class="highlights-section" aria-labelledby="highlights-heading">
+                <h2 id="highlights-heading" class="section-heading">Weather Details</h2>
+
+                <div class="highlights-grid">
+                    <article class="info-card">
+                        <div class="info-top">
+                            <span class="info-icon-box" aria-hidden="true">
+                                <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"></path>
+                                    <path d="M9.6 4.6A2 2 0 1 1 11 8H2"></path>
+                                    <path d="M12.6 19.4A2 2 0 1 0 14 16H2"></path>
+                                </svg>
+                            </span>
+                            <h3 class="info-label">Wind Speed</h3>
+                        </div>
+                        <p id="detail-wind" class="info-value">12 km/h</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-top">
+                            <span class="info-icon-box" aria-hidden="true">
+                                <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                </svg>
+                            </span>
+                            <h3 class="info-label">Humidity</h3>
+                        </div>
+                        <p id="detail-humidity" class="info-value">45%</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-top">
+                            <span class="info-icon-box" aria-hidden="true">
+                                <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                                </svg>
+                            </span>
+                            <h3 class="info-label">Feels Like</h3>
+                        </div>
+                        <p id="detail-feels-like" class="info-value">34°C</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-top">
+                            <span class="info-icon-box" aria-hidden="true">
+                                <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </span>
+                            <h3 class="info-label">Visibility</h3>
+                        </div>
+                        <p id="detail-visibility" class="info-value">10 km</p>
+                    </article>
+
+                    <article class="info-card info-card-wide">
+                        <div class="info-top">
+                            <span class="info-icon-box" aria-hidden="true">
+                                <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"></path>
+                                </svg>
+                            </span>
+                            <h3 class="info-label">Air Pressure</h3>
+                        </div>
+                        <p id="detail-pressure" class="info-value">1012 hPa</p>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- 7-Day Weather Forecast -->
+        <section id="weekly-forecast" class="forecast-section" aria-labelledby="forecast-heading">
+            <h2 id="forecast-heading" class="section-heading">7-Day Forecast</h2>
+
+            <div id="forecast-list" class="forecast-list" role="list">
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Monday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
+                    <p class="forecast-condition">Sunny</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">32°C</span>
+                        <span class="temp-min">24°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Tuesday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Partly Cloudy">🌤️</span>
+                    <p class="forecast-condition">Partly Cloudy</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">30°C</span>
+                        <span class="temp-min">23°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Wednesday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
+                    <p class="forecast-condition">Cloudy</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">28°C</span>
+                        <span class="temp-min">22°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Thursday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Rainy">🌧️</span>
+                    <p class="forecast-condition">Rainy</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">26°C</span>
+                        <span class="temp-min">21°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Friday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
+                    <p class="forecast-condition">Sunny</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">31°C</span>
+                        <span class="temp-min">24°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Saturday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Partly Cloudy">🌤️</span>
+                    <p class="forecast-condition">Partly Cloudy</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">29°C</span>
+                        <span class="temp-min">22°C</span>
+                    </div>
+                </article>
+
+                <article class="forecast-card" role="listitem">
+                    <h3 class="forecast-day">Sunday</h3>
+                    <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
+                    <p class="forecast-condition">Cloudy</p>
+                    <div class="forecast-temps">
+                        <span class="temp-max">27°C</span>
+                        <span class="temp-min">20°C</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>WeatherNow — Static sample dataset</p>
+            <p>HTML5 &middot; CSS3 &middot; Vanilla JS</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
