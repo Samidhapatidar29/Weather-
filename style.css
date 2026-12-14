@@ -128,10 +128,57 @@ body {
     font-weight: 400;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
 .header-nav {
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+/* Celsius / Fahrenheit Unit Toggle */
+.unit-toggle {
+    display: inline-flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    gap: 2px;
+}
+
+.unit-btn {
+    padding: 5px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.unit-btn:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.unit-btn.is-active {
+    background-color: #FFFFFF;
+    color: var(--color-primary);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+}
+
+.unit-btn:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
 }
 
 .nav-link {
@@ -635,6 +682,12 @@ body {
     .header-inner {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
     }
 
     .brand-text {

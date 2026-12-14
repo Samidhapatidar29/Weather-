@@ -1,82 +1,72 @@
-# WeatherNow – Weather Dashboard
+# WeatherNow – Dynamic Weather Dashboard
 
-**WeatherNow** is a clean, modern, and responsive weather dashboard built with semantic **HTML5**, **CSS3**, and **Vanilla JavaScript**. It displays current weather conditions, atmospheric highlights, and a 7-day forecast using a structured local sample dataset, designed to be beginner-friendly and easy to extend with a live weather API in future milestones.
+**WeatherNow** is a modern, responsive weather dashboard built with semantic **HTML5**, **CSS3**, and **Vanilla JavaScript (ES6+)**. Originally designed with static HTML and CSS in Week 1, the Week 2 upgrade dynamically renders current weather conditions, atmospheric highlights, and a 7-day weather forecast from structured JavaScript objects and arrays—complete with **Celsius / Fahrenheit (`°C` / `°F`)** temperature conversion and sample city search.
 
 ---
 
 ## Features
 
-- **Header & Navigation**: Branded header with the WeatherNow logo, *"Your Daily Weather Companion"* tagline, and quick section links.
+- **Dynamic Current Weather Rendering (`renderCurrent`)**: Displays city, country, current date, temperature, feels-like temperature, sky condition, weather emoji, wind speed, and humidity from the `sampleWeather` JavaScript object (defaults to **Vadodara, India**).
+- **Dynamic 7-Day Forecast (`renderForecast`)**: Generates all seven forecast cards dynamically using JavaScript template literals and inserts them into `#forecast-list` with no hard-coded forecast HTML.
+- **Weather Condition Emojis (`getWeatherEmoji`)**: Maps conditions (`Sunny` ☀️, `Partly Cloudy` 🌤️, `Cloudy` ☁️, `Rain` 🌧️, `Snow` ❄️, `Thunderstorm` ⛈️) to matching emojis.
+- **Celsius / Fahrenheit Toggle (`toFahrenheit`)**:
+  - Switch seamlessly between `°C` and `°F` using the header toggle.
+  - Converts current temperature, feels-like temperature, and all 7-day max/min forecast temperatures using `Math.round((c * 9 / 5) + 32)`.
+  - Preserves the original Celsius dataset without mutating it.
 - **City Search & Validation**:
-  - Search bar with icon, accessible label, and submit button (supports clicking **Search** or pressing **Enter**).
-  - Input validation for empty queries and friendly feedback for cities outside the sample dataset.
-  - One-click quick sample city pills (`Vadodara`, `Mumbai`, `Delhi`, `Bengaluru`, `London`, `Tokyo`, `New York`).
-- **Current Weather Card**: Displays city name, current date & day, prominent temperature, weather icon, sky condition, feels-like temperature, wind speed, and humidity (defaults to **Vadodara, India**).
-- **Weather Details**: Reusable highlight cards for **Wind Speed**, **Humidity**, **Feels Like**, **Visibility**, and **Air Pressure**.
-- **7-Day Weather Forecast**: Seven consistently styled forecast cards showing day name, weather icon, weather condition, maximum temperature, and minimum temperature.
+  - Prevents default form submission and validates empty searches with a clear error message.
+  - Switches dashboard data dynamically when searching supported sample cities (e.g., **Vadodara**, **Ahmedabad**, **Mumbai**, **Delhi**, **Bengaluru**, **London**, **Tokyo**, **New York**).
+  - Displays a friendly message for unavailable cities.
 - **Responsive Design**:
-  - Desktop: Multi-column grid and 7-card forecast row.
-  - Tablet & Mobile: Stacked current weather metrics and horizontally scrollable 7-day forecast cards with zero horizontal page overflow.
+  - Desktop & laptop multi-column grid and 7-card forecast row.
+  - Tablet & mobile stacked layout with horizontally scrollable 7-day forecast cards and zero unwanted horizontal overflow.
 
 ---
 
-## Tech Stack
+## Technologies Used
 
 - **HTML5** – Semantic structure and accessible landmarks
-- **CSS3** – Custom properties, Flexbox, CSS Grid, responsive media queries, and subtle animations (no inline CSS)
-- **JavaScript (ES6)** – Sample weather data, input validation, and dynamic DOM rendering
-- **Google Fonts** – `Poppins` and `Inter` typography
+- **CSS3** – Custom properties, Flexbox, CSS Grid, responsive media queries, and hover transitions
+- **Vanilla JavaScript (ES6+)** – Objects, arrays, template literals, DOM manipulation, and event listeners
+- **Google Fonts** – `Inter` typography
+- **Git & GitHub** – Version control and repository hosting
 
-> No external CSS/JS frameworks (such as React, Bootstrap, or Tailwind) are used.
+> Built strictly with Vanilla JavaScript—no React, Vue, Angular, Bootstrap, or Tailwind CSS.
 
 ---
 
-## Project Structure
+## Project Folder Structure
 
 ```text
 WeatherNow/
-├── index.html   # Semantic dashboard markup
-├── style.css    # Theme variables, responsive layouts, and card styles
-├── script.js    # Sample weather dataset, search handling, and UI updates
-└── README.md    # Project documentation and setup instructions
+├── index.html   # Semantic dashboard structure with dynamic containers & unit toggle
+├── style.css    # Theme variables, responsive grid/flex layouts, and component styles
+├── script.js    # Sample weather data, emoji/unit helpers, and dynamic DOM rendering
+└── README.md    # Project documentation and setup guide
 ```
 
 ---
 
-## Getting Started
+## How to Run the Application
 
-1. **Clone or download** this repository:
+1. **Clone the repository:**
    ```bash
-   git clone <your-repository-url>
+   git clone https://github.com/Samidhapatidar29/Weather-.git
    cd Weather-
    ```
-2. **Run locally** using either method:
+2. **Open in browser:**
    - **Option A:** Open `index.html` directly in any modern web browser.
-   - **Option B:** Serve the folder with a lightweight local server (e.g. VS Code **Live Server** or `python -m http.server 8000`) and visit `http://localhost:8000`.
+   - **Option B:** Run a local static server (such as VS Code **Live Server** or Python):
+     ```bash
+     python -m http.server 8000
+     ```
+     Then open `http://localhost:8000` in your browser.
 
 ---
 
-## Sample Cities Supported
+## Screenshots
 
-You can search for or click any of the following cities in this static milestone:
-
-- **Vadodara** (Default)
-- **Mumbai**
-- **Delhi**
-- **Bengaluru**
-- **London**
-- **Tokyo**
-- **New York**
-
----
-
-## Future Enhancements
-
-The JavaScript data lookup (`getWeatherData` in `script.js`) is separated from the DOM rendering functions so the project is ready for future upgrades:
-
-- Real-time weather API integration (e.g., OpenWeatherMap or WeatherAPI)
-- Automatic current location detection using the browser Geolocation API
-- Search autocomplete suggestions
-- Celsius / Fahrenheit unit toggle
-- Hourly weather forecast
-- Dynamic weather backgrounds and Dark Mode
+- **Desktop Dashboard (Vadodara – °C):** Displays the branded header with `°C / °F` toggle, search bar, current weather card (`32°C`), weather details grid, and 7 dynamically generated forecast cards.
+- **Fahrenheit Conversion (°F):** Clicking `°F` updates current temperature (`32°C` → `90°F`), feels-like (`34°C` → `93°F`), and all 7 forecast cards.
+- **City Search (Ahmedabad):** Searching `Ahmedabad` switches the dashboard to Ahmedabad's predefined weather dataset (`34°C`).
+- **Mobile View:** Responsive stacked current weather metrics and horizontally scrollable 7-day forecast strip.

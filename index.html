@@ -33,11 +33,19 @@
                 </div>
             </a>
 
-            <nav class="header-nav" aria-label="Primary Navigation">
-                <a href="#current-weather" class="nav-link">Current</a>
-                <a href="#weather-highlights" class="nav-link">Details</a>
-                <a href="#weekly-forecast" class="nav-link">7-Day Forecast</a>
-            </nav>
+            <div class="header-actions">
+                <nav class="header-nav" aria-label="Primary Navigation">
+                    <a href="#current-weather" class="nav-link">Current</a>
+                    <a href="#weather-highlights" class="nav-link">Details</a>
+                    <a href="#weekly-forecast" class="nav-link">7-Day Forecast</a>
+                </nav>
+
+                <!-- Celsius / Fahrenheit Temperature Unit Toggle -->
+                <div class="unit-toggle" role="group" aria-label="Temperature unit">
+                    <button type="button" id="unit-c" class="unit-btn is-active" data-unit="C" aria-pressed="true">°C</button>
+                    <button type="button" id="unit-f" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -58,7 +66,7 @@
                         id="city-input"
                         class="search-input"
                         name="city"
-                        placeholder="Search city name (e.g. Vadodara, Mumbai, London)"
+                        placeholder="Search city name (e.g. Vadodara, Ahmedabad, Mumbai)"
                         autocomplete="off"
                         aria-describedby="search-feedback"
                     >
@@ -72,6 +80,7 @@
                 <span class="quick-cities-label">Cities:</span>
                 <div class="quick-city-list">
                     <button type="button" class="city-chip is-active" data-city="Vadodara">Vadodara</button>
+                    <button type="button" class="city-chip" data-city="Ahmedabad">Ahmedabad</button>
                     <button type="button" class="city-chip" data-city="Mumbai">Mumbai</button>
                     <button type="button" class="city-chip" data-city="Delhi">Delhi</button>
                     <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
@@ -85,37 +94,9 @@
         <!-- Top Overview Grid: Current Weather + Atmospheric Details -->
         <div class="overview-grid">
 
-            <!-- Current Weather Card -->
-            <section id="current-weather" class="current-weather-section" aria-labelledby="city-name">
-                <article class="current-weather-card">
-                    <div class="current-header">
-                        <h2 id="city-name" class="city-name">Vadodara, India</h2>
-                        <p id="current-date" class="current-date">Tuesday, December 8, 2026</p>
-                    </div>
-
-                    <div class="current-hero">
-                        <div class="temp-block">
-                            <p id="current-temp" class="current-temp">32°C</p>
-                            <p id="current-condition" class="current-condition">Sunny</p>
-                        </div>
-                        <span id="current-icon" class="current-weather-icon" role="img" aria-label="Sunny">☀️</span>
-                    </div>
-
-                    <dl class="current-metrics" aria-label="Key weather readings">
-                        <div class="metric-item">
-                            <dt class="metric-label">Feels Like</dt>
-                            <dd id="card-feels-like" class="metric-value">34°C</dd>
-                        </div>
-                        <div class="metric-item">
-                            <dt class="metric-label">Wind</dt>
-                            <dd id="card-wind" class="metric-value">12 km/h</dd>
-                        </div>
-                        <div class="metric-item">
-                            <dt class="metric-label">Humidity</dt>
-                            <dd id="card-humidity" class="metric-value">45%</dd>
-                        </div>
-                    </dl>
-                </article>
+            <!-- Current Weather Card (Populated dynamically by JavaScript) -->
+            <section id="current-weather" class="current-weather-section" aria-label="Current Weather">
+                <article id="current-weather-card" class="current-weather-card" aria-live="polite"></article>
             </section>
 
             <!-- Additional Weather Information -->
@@ -134,7 +115,7 @@
                             </span>
                             <h3 class="info-label">Wind Speed</h3>
                         </div>
-                        <p id="detail-wind" class="info-value">12 km/h</p>
+                        <p id="detail-wind" class="info-value">--</p>
                     </article>
 
                     <article class="info-card">
@@ -146,7 +127,7 @@
                             </span>
                             <h3 class="info-label">Humidity</h3>
                         </div>
-                        <p id="detail-humidity" class="info-value">45%</p>
+                        <p id="detail-humidity" class="info-value">--</p>
                     </article>
 
                     <article class="info-card">
@@ -158,7 +139,7 @@
                             </span>
                             <h3 class="info-label">Feels Like</h3>
                         </div>
-                        <p id="detail-feels-like" class="info-value">34°C</p>
+                        <p id="detail-feels-like" class="info-value">--</p>
                     </article>
 
                     <article class="info-card">
@@ -171,7 +152,7 @@
                             </span>
                             <h3 class="info-label">Visibility</h3>
                         </div>
-                        <p id="detail-visibility" class="info-value">10 km</p>
+                        <p id="detail-visibility" class="info-value">--</p>
                     </article>
 
                     <article class="info-card info-card-wide">
@@ -184,7 +165,7 @@
                             </span>
                             <h3 class="info-label">Air Pressure</h3>
                         </div>
-                        <p id="detail-pressure" class="info-value">1012 hPa</p>
+                        <p id="detail-pressure" class="info-value">--</p>
                     </article>
                 </div>
             </section>
@@ -195,77 +176,8 @@
         <section id="weekly-forecast" class="forecast-section" aria-labelledby="forecast-heading">
             <h2 id="forecast-heading" class="section-heading">7-Day Forecast</h2>
 
-            <div id="forecast-list" class="forecast-list" role="list">
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Monday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
-                    <p class="forecast-condition">Sunny</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">32°C</span>
-                        <span class="temp-min">24°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Tuesday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Partly Cloudy">🌤️</span>
-                    <p class="forecast-condition">Partly Cloudy</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">30°C</span>
-                        <span class="temp-min">23°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Wednesday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
-                    <p class="forecast-condition">Cloudy</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">28°C</span>
-                        <span class="temp-min">22°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Thursday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Rainy">🌧️</span>
-                    <p class="forecast-condition">Rainy</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">26°C</span>
-                        <span class="temp-min">21°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Friday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
-                    <p class="forecast-condition">Sunny</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">31°C</span>
-                        <span class="temp-min">24°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Saturday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Partly Cloudy">🌤️</span>
-                    <p class="forecast-condition">Partly Cloudy</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">29°C</span>
-                        <span class="temp-min">22°C</span>
-                    </div>
-                </article>
-
-                <article class="forecast-card" role="listitem">
-                    <h3 class="forecast-day">Sunday</h3>
-                    <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
-                    <p class="forecast-condition">Cloudy</p>
-                    <div class="forecast-temps">
-                        <span class="temp-max">27°C</span>
-                        <span class="temp-min">20°C</span>
-                    </div>
-                </article>
-            </div>
+            <!-- Empty container: 7 forecast cards are generated dynamically by renderForecast() -->
+            <div id="forecast-list" class="forecast-list" role="list"></div>
         </section>
 
     </main>
@@ -273,7 +185,7 @@
     <!-- Footer -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p>WeatherNow — Static sample dataset</p>
+            <p>WeatherNow — Dynamic sample weather dashboard</p>
             <p>HTML5 &middot; CSS3 &middot; Vanilla JS</p>
         </div>
     </footer>
